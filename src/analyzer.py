@@ -1,16 +1,1 @@
 ﻿# Script para análise e detecção de eventos suspeitos
-# -*- coding: utf-8 -*-
-import pandas as pd
-import sys
-
-def analyze_log(file_path):
-    df = pd.read_csv(file_path)
-    print("Eventos críticos detectados:")
-    critical = df[df['status'].isin(['falha energia', 'bateria baixa', 'disparo indevido'])]
-    print(critical)
-
-if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Uso: python analyzer.py <arquivo_log.csv>")
-    else:
-        analyze_log(sys.argv[1])
