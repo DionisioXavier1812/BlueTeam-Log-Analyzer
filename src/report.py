@@ -1,18 +1,1 @@
 ﻿# Script para geração de relatórios automáticos
-# -*- coding: utf-8 -*-
-import pandas as pd
-import sys
-
-def generate_report(file_path, output_file):
-    df = pd.read_csv(file_path)
-    critical = df[df['status'].isin(['falha energia', 'bateria baixa', 'disparo indevido'])]
-    with open(output_file, "w", encoding="utf-8") as f:
-        f.write("# Relatório de Incidentes\n\n")
-        f.write(f"Total de eventos críticos: {len(critical)}\n\n")
-        f.write(critical.to_string(index=False))
-
-if __name__ == "__main__":
-    if len(sys.argv) < 3:
-        print("Uso: python report.py <arquivo_log.csv> --output <arquivo_saida.md>")
-    else:
-        generate_report(sys.argv[1], sys.argv[3])
