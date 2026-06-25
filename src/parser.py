@@ -1,16 +1,2 @@
 # Script para leitura e normalização de logs
-# -*- coding: utf-8 -*-
-import pandas as pd
-import sys
 
-def parse_log(file_path):
-    df = pd.read_csv(file_path)
-    print("Primeiras linhas do log:")
-    print(df.head())
-
-if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Uso: python parser.py <arquivo_log.csv>")
-    else:
-        parse_log(sys.argv[1])
-﻿
